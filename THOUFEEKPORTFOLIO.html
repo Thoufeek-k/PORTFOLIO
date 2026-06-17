@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thoufeek K | QA Automation Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0F1E;
+    --bg2: #111827;
+    --card: #1A2235;
+    --border: rgba(0, 212, 255, 0.15);
+    --cyan: #00D4FF;
+    --cyan-dim: rgba(0, 212, 255, 0.12);
+    --cyan-glow: rgba(0, 212, 255, 0.3);
+    --white: #F0F4FF;
+    --muted: #8892A4;
+    --green: #00FF9C;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 0 6%;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10, 15, 30, 0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    color: var(--cyan);
+    letter-spacing: 0.08em;
+  }
+
+  .nav-logo span { color: var(--white); }
+
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--cyan);
+    transition: width 0.25s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    padding: 8px 20px;
+    border: 1px solid var(--cyan);
+    border-radius: 4px;
+    color: var(--cyan) !important;
+    font-size: 13px !important;
+    transition: background 0.2s, color 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--cyan) !important; color: var(--bg) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 6% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 60px;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--cyan);
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--cyan);
+  }
+
+  .hero-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+
+  .hero-name .cyan { color: var(--cyan); }
+
+  .hero-terminal {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--muted);
+    margin-bottom: 24px;
+    min-height: 28px;
+  }
+
+  .hero-terminal .prompt { color: var(--green); margin-right: 6px; }
+  .hero-terminal .typed { color: var(--white); }
+  .cursor {
+    display: inline-block;
+    width: 2px; height: 1.1em;
+    background: var(--cyan);
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero-bio {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 500px;
+    margin-bottom: 36px;
+    line-height: 1.8;
+    text-align: justify;
+  }
+
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    background: var(--cyan);
+    color: var(--bg);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: box-shadow 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 28px var(--cyan-glow);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover {
+    border-color: var(--cyan);
+    background: var(--cyan-dim);
+  }
+
+  /* ── HERO AVATAR CARD ── */
+  .hero-card {
+    position: relative;
+  }
+
+  .avatar-wrap{
+    width:100%;
+    aspect-ratio:1;
+    border-radius:20px;
+    overflow:hidden;
+    position:relative;
+    background:#081120;
+    border:1px solid rgba(0,212,255,.25);
+    box-shadow:
+    0 0 30px rgba(0,212,255,.15),
+    inset 0 0 40px rgba(0,212,255,.05);
+  }
+
+  .avatar-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(0,212,255,0.08) 0%, transparent 60%);
+  }
+
+  .avatar-img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 15%;
+    display:block;
+}
+
+  .stat-badges {
+    position: absolute;
+    right: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .badge {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    min-width: 90px;
+  }
+
+  .badge-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cyan);
+    line-height: 1;
+  }
+
+  .badge-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── BG GRID ── */
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.035) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .bg-glow {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.07) 0%, transparent 70%);
+    top: -100px; left: -100px;
+    pointer-events: none;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 90px 6%; }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--cyan);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    margin-bottom: 50px;
+    letter-spacing: -0.02em;
+  }
+
+  .section-title .accent { color: var(--cyan); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 18px;
+    font-size: 15.5px;
+    text-align: justify;
+  }
+
+  .about-text p strong { color: var(--white); }
+
+  .detail-list { list-style: none; margin-top: 10px; }
+  .detail-list li {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .detail-list li:last-child { border-bottom: none; }
+  .detail-list .key { color: var(--cyan); font-weight: 500; min-width: 80px; }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: center;
+  }
+
+  .skill-card {
+    width: 200px;
+    flex: 0 0 200px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 20px;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .skill-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0, 212, 255, 0.1);
+  }
+
+  .skill-card:hover::before { opacity: 1; }
+
+  .skill-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .skill-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .skill-ring-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ring-svg { width: 44px; height: 44px; flex-shrink: 0; }
+
+  .ring-track { fill: none; stroke: rgba(255,255,255,0.07); stroke-width: 4; }
+  .ring-fill {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 113;
+    stroke-dashoffset: 113;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ring-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--cyan);
+    font-weight: 500;
+  }
+
+  .skill-tag {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg2); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card:hover {
+    border-color: rgba(0, 212, 255, 0.4);
+    transform: translateY(-4px);
+  }
+
+  .project-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+    opacity: 0.7;
+  }
+
+  .project-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .project-desc {
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.75;
+    margin-bottom: 20px;
+    text-align: justify;
+  }
+
+  .tech-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .tag {
+    padding: 4px 10px;
+    background: var(--cyan-dim);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--cyan);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 36px 40px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .edu-icon {
+    font-size: 44px;
+    flex-shrink: 0;
+  }
+
+  .edu-degree {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+
+  .edu-school {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .edu-year {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 3px 12px;
+    background: var(--cyan-dim);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--cyan);
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg2); }
+
+  .contact-tagline {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 440px;
+    margin: 0 0 40px;
+  }
+
+  .contact-cards {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 44px;
+  }
+
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--white);
+    transition: border-color 0.2s, transform 0.2s;
+    font-size: 15px;
+  }
+
+  .contact-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-2px);
+  }
+
+  .contact-card .cc-icon { font-size: 20px; }
+  .contact-card .cc-label { font-size: 12px; color: var(--muted); }
+  .contact-card .cc-val { font-size: 14px; font-weight: 500; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 28px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .footer-logo {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--cyan);
+    font-size: 14px;
+  }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── HAMBURGER MOBILE ── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 22px; height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  /* ── HERO always visible ── */
+  #home .hero-content { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-card { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .stat-badges { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-name { font-size: 38px; }
+    .edu-card { flex-direction: column; text-align: center; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; }
+    .ring-fill { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"></div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact" class="nav-cta">Hire Me</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu(this)">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" style="position:relative;">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <div class="hero-grid" style="position:relative;z-index:1;">
+    <div class="hero-content reveal">
+      <div class="hero-eyebrow">Available for opportunities</div>
+      <h1 class="hero-name">THOUFEEK <span class="cyan">K</span></h1>
+      <div class="hero-terminal">
+        <span class="prompt">$</span>
+        <span class="typed" id="typed-text"></span><span class="cursor"></span>
+      </div>
+      <p class="hero-bio">
+        MSc Computer Science graduate specialising in QA automation.<br> I break things so your users don't — with Selenium, Java, TestNG, and a methodical eye for quality at every layer of the stack.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Hire Me →</a>
+        <a href="#projects" class="btn-outline">View Projects</a>
+      </div>
+    </div>
+
+    <div class="hero-card reveal">
+
+    <div class="avatar-wrap">
+        <img src="PORTFOLIO.png" alt="Thoufeek K" class="avatar-img">
+    </div>
+
+    <div class="stat-badges">
+
+        <div class="badge">
+            <div class="badge-num">6+</div>
+            <div class="badge-label">Tools</div>
+        </div>
+
+        <div class="badge">
+            <div class="badge-num">QA</div>
+            <div class="badge-label">Specialist</div>
+        </div>
+
+    </div>
+
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">01 — About</div>
+    <h2 class="section-title">Who I <span class="accent">Am</span></h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm <strong>Thoufeek K</strong>, a QA Automation Engineer based in Kanyakumari, Tamil Nadu. With an MSc in Computer Science and focused training in software testing, I bridge the gap between fast-moving development and reliable software delivery.</p>
+        <p>I recently completed an intensive software testing course where I built real-world automation frameworks using <strong>Selenium WebDriver</strong>, <strong>Java</strong>, and <strong>TestNG</strong> — moving beyond manual testing into scalable, maintainable automation.</p>
+        <p>I'm excited to join a team where quality is taken seriously and where I can grow alongside engineers who care about building things right.</p>
+      </div>
+      <div class="reveal" style="transition-delay:0.1s">
+        <ul class="detail-list">
+          <li><span class="key">Name</span> Thoufeek K</li>
+          <li><span class="key">Role</span> QA Automation Tester</li>
+          <li><span class="key">Location</span> Kanyakumari, Tamil Nadu</li>
+          <li><span class="key">Email</span> thoufeekdits01@gmail.com</li>
+          <li><span class="key">Phone</span> +91 7598747918</li>
+          <li><span class="key">Status</span> <span style="color:var(--green)">● Open to Work</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">02 — Skills</div>
+    <h2 class="section-title">My <span class="accent">Toolkit</span></h2>
+    <div class="skills-grid" id="skills-grid">
+
+      <div class="skill-card reveal" data-pct="90">
+        <div class="skill-name">Selenium WebDriver</div>
+        <div class="skill-ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 40 40">
+            <circle class="ring-track" cx="20" cy="20" r="18"/>
+            <circle class="ring-fill" cx="20" cy="20" r="18"/>
+          </svg>
+          <div>
+            <div class="ring-pct">90%</div>
+            <div class="skill-tag">Browser automation</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" data-pct="85" style="transition-delay:0.05s">
+        <div class="skill-name">Java</div>
+        <div class="skill-ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 40 40">
+            <circle class="ring-track" cx="20" cy="20" r="18"/>
+            <circle class="ring-fill" cx="20" cy="20" r="18"/>
+          </svg>
+          <div>
+            <div class="ring-pct">80%</div>
+            <div class="skill-tag">OOP & test scripting</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" data-pct="80" style="transition-delay:0.1s">
+        <div class="skill-name">TestNG</div>
+        <div class="skill-ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 40 40">
+            <circle class="ring-track" cx="20" cy="20" r="18"/>
+            <circle class="ring-fill" cx="20" cy="20" r="18"/>
+          </svg>
+          <div>
+            <div class="ring-pct">80%</div>
+            <div class="skill-tag">Test framework</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" data-pct="80" style="transition-delay:0.15s">
+        <div class="skill-name">MySQL</div>
+        <div class="skill-ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 40 40">
+            <circle class="ring-track" cx="20" cy="20" r="18"/>
+            <circle class="ring-fill" cx="20" cy="20" r="18"/>
+          </svg>
+          <div>
+            <div class="ring-pct">80%</div>
+            <div class="skill-tag">Database testing</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" data-pct="60" style="transition-delay:0.2s">
+        <div class="skill-name">Postman</div>
+        <div class="skill-ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 40 40">
+            <circle class="ring-track" cx="20" cy="20" r="18"/>
+            <circle class="ring-fill" cx="20" cy="20" r="18"/>
+          </svg>
+          <div>
+            <div class="ring-pct">60%</div>
+            <div class="skill-tag">API testing</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" data-pct="80" style="transition-delay:0.25s">
+        <div class="skill-name">Jira</div>
+        <div class="skill-ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 40 40">
+            <circle class="ring-track" cx="20" cy="20" r="18"/>
+            <circle class="ring-fill" cx="20" cy="20" r="18"/>
+          </svg>
+          <div>
+            <div class="ring-pct">80%</div>
+            <div class="skill-tag">Bug tracking</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" data-pct="60" style="transition-delay:0.3s">
+        <div class="skill-name">Maven / GitHub</div>
+        <div class="skill-ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 40 40">
+            <circle class="ring-track" cx="20" cy="20" r="18"/>
+            <circle class="ring-fill" cx="20" cy="20" r="18"/>
+          </svg>
+          <div>
+            <div class="ring-pct">60%</div>
+            <div class="skill-tag">Build & version control</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" data-pct="60" style="transition-delay:0.35s">
+        <div class="skill-name">Cucumber / BDD</div>
+        <div class="skill-ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 40 40">
+            <circle class="ring-track" cx="20" cy="20" r="18"/>
+            <circle class="ring-fill" cx="20" cy="20" r="18"/>
+          </svg>
+          <div>
+            <div class="ring-pct">60%</div>
+            <div class="skill-tag">Behaviour-driven testing</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">03 — Projects</div>
+    <h2 class="section-title">What I've <span class="accent">Built</span></h2>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-num">PROJECT / 01</div>
+        <h3 class="project-title">Automation Testing Framework</h3>
+        <p class="project-desc">Designed and built a reusable end-to-end automation framework for web application testing. Implemented Page Object Model (POM) pattern to keep tests maintainable and scalable.</p>
+        <div class="tech-tags">
+          <span class="tag">Selenium WebDriver</span>
+          <span class="tag">Java</span>
+          <span class="tag">TestNG</span>
+          <span class="tag">Maven</span>
+          <span class="tag">POM</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal" style="transition-delay:0.1s">
+        <div class="project-num">PROJECT / 02</div>
+        <h3 class="project-title">E-Commerce Web App</h3>
+        <p class="project-desc">Developed a fully responsive e-commerce website with product listings, cart flow, and mobile-first layout — then wrote manual and automated test cases covering core user journeys.</p>
+        <div class="tech-tags">
+          <span class="tag">HTML / CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Responsive Design</span>
+          <span class="tag">Manual QA</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">04 — Education</div>
+    <h2 class="section-title">Academic <span class="accent">Background</span></h2>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap:18px;">
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-degree">MSc Computer Science</div>
+        <div class="edu-school">Noorul Islam College of Arts and Science, Kanyakumari</div>
+        <div class="edu-year">Completed 2024</div>
+      </div>
+    </div>
+    <div class="edu-card reveal" style="transition-delay:0.1s;">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-degree">BSc Information Technology</div>
+        <div class="edu-school">Noorul Islam College of Arts and Science, Kanyakumari</div>
+        <div class="edu-year">Completed 2022</div>
+      </div>
+    </div>
+    <div class="edu-card reveal" style="transition-delay:0.2s;">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-degree">Software Testing Course</div>
+        <div class="edu-school">Besant Technologies, Bangalore</div>
+        <div class="edu-year">Completed 2026</div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">05 — Contact</div>
+    <h2 class="section-title">Let's <span class="accent">Connect</span></h2>
+    <p class="contact-tagline">Looking for a QA engineer who takes quality personally? Let's talk.</p>
+    <div class="contact-cards">
+      <a href="https://www.linkedin.com/in/thoufeekdits01" target="_blank" class="contact-card">
+        <div>
+          <div class="cc-label">LinkedIn</div>
+          <div class="cc-val">thoufeekdits01</div>
+        </div>
+      </a>
+      <a href="mailto:thoufeekdits01@gmail.com" class="contact-card">
+        <div>
+          <div class="cc-label">Email</div>
+          <div class="cc-val">thoufeekdits01@gmail.com</div>
+        </div>
+      </a>
+      <a href="tel:+917598747918" class="contact-card">
+        <div>
+          <div class="cc-label">Phone</div>
+          <div class="cc-val">+91 75987 47918</div>
+        </div>
+      </a>
+      <div class="contact-card">
+        <div>
+          <div class="cc-label">Location</div>
+          <div class="cc-val">Kanyakumari, Tamil Nadu</div>
+        </div>
+      </div>
+    </div>
+    <a href="mailto:thoufeekdits01@gmail.com" class="btn-primary" style="font-size:16px;padding:15px 36px;">
+      Send Me a Message →
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2026 Thoufeek K — QA Automation </div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);">Built with precision 🧪</div>
+</footer>
+
+<script>
+  // ── TYPED HERO ──
+  const el = document.getElementById('typed-text');
+  const phrase = 'QA Automation Software Tester';
+  let ci = 0;
+  function type() {
+    el.textContent = phrase.slice(0, ++ci);
+    if (ci < phrase.length) setTimeout(type, 70);
+  }
+  type();
+
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => revealObserver.observe(r));
+
+  // ── SKILL RINGS ──
+  const ringCards = document.querySelectorAll('.skill-card[data-pct]');
+  const ringObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const pct = parseInt(e.target.dataset.pct);
+        const ring = e.target.querySelector('.ring-fill');
+        const circumference = 2 * Math.PI * 18;
+        const offset = circumference * (1 - pct / 100);
+        ring.style.strokeDashoffset = offset;
+        ringObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  ringCards.forEach(c => ringObserver.observe(c));
+
+  // ── MOBILE NAV ──
+  function toggleMenu(btn) {
+    const links = document.querySelector('.nav-links');
+    const open = links.style.display === 'flex';
+    links.style.display = open ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'fixed';
+    links.style.top = '68px';
+    links.style.left = '0'; links.style.right = '0';
+    links.style.background = 'rgba(10,15,30,0.97)';
+    links.style.padding = '24px';
+    links.style.gap = '20px';
+    links.style.backdropFilter = 'blur(14px)';
+  }
+</script>
+</body>
+</html>
